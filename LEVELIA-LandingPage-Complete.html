@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>LEVEL IA — Crée, Domine, Monte de Niveau · Par Angelin</title>
+<meta name="description" content="Formation IA ultime en Haïti. Vidéos animées, visuels pro, communauté d'élite. 2 000 Gourdes seulement.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Orbitron:wght@400;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Dancing+Script:wght@700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════ RESET & ROOT ═══════════════════════ */
+:root{
+  --void:#02010a;--dp:#08021a;--purple:#6600ff;--ep:#9c3fff;
+  --cyan:#00e5ff;--gold:#ffd200;--amber:#ff9500;--pink:#ff3fcb;
+  --green:#00e676;--white:#ede8ff;--red:#ff3b3b;
+  --glass:rgba(255,255,255,.028);--gb:rgba(140,60,255,.2);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--void);color:var(--white);font-family:'Exo 2',sans-serif;overflow-x:hidden;cursor:none}
+::selection{background:rgba(156,63,255,.3);color:#fff}
+a{text-decoration:none;color:inherit}
+
+/* ═══════════════════════ CURSOR ═══════════════════════ */
+#cur,#cur2{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;transform:translate(-50%,-50%)}
+#cur{width:8px;height:8px;background:var(--ep);top:0;left:0;transition:width .12s,height .12s,background .12s}
+#cur2{width:28px;height:28px;border:1px solid rgba(156,63,255,.5);top:0;left:0;transition:all .07s}
+body.hov #cur{width:20px;height:20px;background:var(--cyan)}
+
+/* ═══════════════════════ CANVAS ═══════════════════════ */
+#bgc{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ═══════════════════════ BLOBS ═══════════════════════ */
+.blob{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0}
+.b1{width:650px;height:650px;background:rgba(102,0,255,.13);top:-180px;right:-80px;animation:bf 14s ease-in-out infinite alternate}
+.b2{width:500px;height:500px;background:rgba(0,229,255,.08);bottom:-80px;left:-60px;animation:bf 18s ease-in-out infinite alternate-reverse}
+.b3{width:380px;height:380px;background:rgba(255,63,203,.07);top:42%;left:32%;animation:bf 22s ease-in-out infinite}
+@keyframes bf{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.18) translate(-50px,60px)}}
+
+/* ═══════════════════════ NAV ═══════════════════════ */
+nav{position:fixed;top:0;width:100%;z-index:800;padding:1.1rem 5rem;display:flex;align-items:center;justify-content:space-between;transition:all .4s;background:transparent}
+nav.s{background:rgba(2,1,10,.92);backdrop-filter:blur(30px);border-bottom:1px solid rgba(140,60,255,.15);padding:.75rem 5rem}
+.nlogo{font-family:'Orbitron',sans-serif;font-size:1.25rem;font-weight:900;background:linear-gradient(90deg,var(--ep),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:4px}
+.nlinks{display:flex;gap:2rem;list-style:none}
+.nlinks a{font-size:.72rem;color:rgba(237,232,255,.45);letter-spacing:2px;text-transform:uppercase;transition:.3s;font-weight:600}
+.nlinks a:hover{color:var(--cyan)}
+.ncta{padding:.6rem 1.7rem;background:linear-gradient(135deg,var(--purple),var(--ep));border:none;border-radius:50px;color:#fff;font-family:'Orbitron',sans-serif;font-size:.68rem;font-weight:700;cursor:pointer;letter-spacing:1px;box-shadow:0 0 22px rgba(102,0,255,.45);transition:.3s}
+.ncta:hover{transform:scale(1.06);box-shadow:0 0 40px rgba(156,63,255,.8)}
+
+/* ═══════════════════════ HERO ═══════════════════════ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:1}
+
+/* Animated BG grid simulating video atmosphere */
+.hbg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(102,0,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(102,0,255,.06) 1px,transparent 1px);background-size:55px 55px;animation:gridm 25s linear infinite}
+@keyframes gridm{to{background-position:0 55px}}
+.hradial{position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 45%,rgba(102,0,255,.2) 0%,rgba(0,229,255,.06) 40%,transparent 70%);animation:rp 6s ease-in-out infinite}
+@keyframes rp{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+.hovl{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,1,10,.25) 0%,transparent 35%,transparent 60%,rgba(2,1,10,1) 100%);z-index:1}
+
+/* Floating orbs behind hero */
+.forb{position:absolute;border-radius:50%;animation:forba 8s ease-in-out infinite;z-index:0}
+.fo1{width:300px;height:300px;background:radial-gradient(circle,rgba(102,0,255,.25),transparent 70%);top:10%;left:5%;animation-delay:0s}
+.fo2{width:200px;height:200px;background:radial-gradient(circle,rgba(0,229,255,.2),transparent 70%);top:20%;right:10%;animation-delay:-3s}
+.fo3{width:250px;height:250px;background:radial-gradient(circle,rgba(255,63,203,.15),transparent 70%);bottom:20%;right:20%;animation-delay:-5s}
+@keyframes forba{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-25px) scale(1.08)}}
+
+.hcontent{position:relative;z-index:2;text-align:center;padding:0 2rem;max-width:950px}
+
+.hbadge{display:inline-flex;align-items:center;gap:.5rem;padding:.42rem 1.1rem;background:rgba(255,63,203,.1);border:1px solid rgba(255,63,203,.38);border-radius:50px;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--pink);margin-bottom:1.8rem;animation:fu .8s ease both .15s}
+.hbadge::before{content:'';width:6px;height:6px;background:var(--pink);border-radius:50%;box-shadow:0 0 8px var(--pink);animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hpre{font-size:.8rem;color:rgba(237,232,255,.35);letter-spacing:4px;text-transform:uppercase;margin-bottom:.4rem;animation:fu .8s ease both .25s}
+
+.htitle{font-family:'Cinzel Decorative',serif;line-height:.88;margin-bottom:1.5rem;animation:fu .9s ease both .35s}
+.htl{font-size:clamp(4rem,11vw,8.5rem);font-weight:900;display:block;background:linear-gradient(135deg,var(--pink) 0%,var(--ep) 35%,var(--cyan) 70%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:400%;animation:gf 7s ease infinite}
+.htia{font-size:clamp(4rem,11vw,8.5rem);font-weight:900;display:block;color:#fff;text-shadow:0 0 55px rgba(156,63,255,.75),0 0 110px rgba(156,63,255,.3)}
+@keyframes gf{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* Emotional tagline */
+.hem{font-size:clamp(.95rem,2.2vw,1.25rem);color:rgba(237,232,255,.55);font-style:italic;font-weight:300;margin-bottom:.6rem;animation:fu .9s ease both .45s;line-height:1.6}
+.hem strong{color:var(--cyan);font-style:normal;font-weight:700;font-family:'Bebas Neue',sans-serif;letter-spacing:2px;font-size:1.5em}
+
+/* Hook phrases */
+.hhooks{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:2.5rem;animation:fu 1s ease both .55s}
+.hhook{font-size:.72rem;color:rgba(237,232,255,.4);letter-spacing:1.5px;display:flex;align-items:center;gap:.4rem}
+.hhook::before{content:'✦';color:var(--cyan);font-size:.6rem}
+
+.hbtns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fu 1s ease both .65s}
+.bpri{padding:1.05rem 2.8rem;background:linear-gradient(135deg,var(--purple),var(--ep));border:none;border-radius:50px;color:#fff;font-family:'Orbitron',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;letter-spacing:1px;box-shadow:0 6px 35px rgba(102,0,255,.5);transition:.3s;position:relative;overflow:hidden;display:inline-block}
+.bpri::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transition:.55s}
+.bpri:hover::after{left:100%}
+.bpri:hover{transform:translateY(-4px);box-shadow:0 12px 55px rgba(156,63,255,.85)}
+.bsec{padding:1rem 2.2rem;background:transparent;border:1px solid rgba(0,229,255,.38);border-radius:50px;color:var(--cyan);font-size:.82rem;font-weight:600;cursor:pointer;transition:.3s;display:inline-block}
+.bsec:hover{background:rgba(0,229,255,.07);border-color:var(--cyan);box-shadow:0 0 28px rgba(0,229,255,.3);transform:translateY(-2px)}
+
+.hprice{display:inline-flex;flex-direction:column;align-items:center;margin-top:2.2rem;padding:.9rem 2.2rem;background:linear-gradient(135deg,rgba(255,210,0,.13),rgba(255,149,0,.07));border:1px solid rgba(255,210,0,.38);border-radius:14px;animation:fu 1.1s ease both .75s;animation:gldpulse 2.5s ease-in-out infinite}
+@keyframes gldpulse{0%,100%{box-shadow:0 0 15px rgba(255,210,0,.15)}50%{box-shadow:0 0 35px rgba(255,210,0,.4)}}
+.hpamt{font-family:'Orbitron',sans-serif;font-size:1.6rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--amber));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.hpsub{font-size:.6rem;color:rgba(255,210,0,.5);letter-spacing:2px;text-transform:uppercase;margin-top:.25rem}
+
+.scrollind{position:absolute;bottom:35px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;animation:fu 1.2s ease both 1.1s}
+.si-txt{font-size:.58rem;letter-spacing:3px;text-transform:uppercase;color:rgba(237,232,255,.22)}
+.si-line{width:1px;height:38px;background:linear-gradient(180deg,transparent,rgba(156,63,255,.65));animation:sd 1.6s ease-in-out infinite}
+@keyframes sd{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+@keyframes fu{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════════════ SECTION SYSTEM ═══════════════════════ */
+section{position:relative;z-index:1}
+.si{max-width:1200px;margin:0 auto;padding:7rem 5rem}
+.sh{text-align:center;margin-bottom:4rem}
+.stag{display:inline-block;padding:.28rem .95rem;background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.2);border-radius:50px;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);margin-bottom:.7rem}
+.stitle{font-family:'Cinzel Decorative',serif;font-size:clamp(1.5rem,3.5vw,2.5rem);font-weight:700;background:linear-gradient(135deg,#fff,rgba(237,232,255,.6));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.25}
+.sdiv{width:50px;height:3px;background:linear-gradient(90deg,var(--purple),var(--cyan));margin:.8rem auto;border-radius:2px}
+.ssub{font-size:.9rem;color:rgba(237,232,255,.4);max-width:480px;margin:.7rem auto 0;line-height:1.75}
+
+/* Scroll reveal */
+.rv{opacity:0;transform:translateY(42px);transition:opacity .9s ease,transform .9s ease}
+.rv.vs{opacity:1;transform:translateY(0)}
+.rv.vs .mcard,.rv.vs .tl-item{opacity:0;animation:cdin .5s ease forwards}
+.mcard:nth-child(1),.tl-item:nth-child(1){animation-delay:.05s}
+.mcard:nth-child(2),.tl-item:nth-child(2){animation-delay:.1s}
+.mcard:nth-child(3){animation-delay:.15s}
+@keyframes cdin{to{opacity:1;transform:translateY(0)}}
+
+/* ═══════════════════════ STATS BAR ═══════════════════════ */
+.sbar{z-index:1;position:relative;padding:2.2rem 5rem;background:rgba(255,255,255,.012);border-top:1px solid rgba(140,60,255,.1);border-bottom:1px solid rgba(140,60,255,.1)}
+.sbar-g{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.sbar-item::before{content:'';display:block;width:30px;height:2px;background:linear-gradient(90deg,var(--purple),var(--cyan));margin:0 auto .55rem;border-radius:2px}
+.sbar-n{font-family:'Orbitron',sans-serif;font-size:1.9rem;font-weight:900;background:linear-gradient(135deg,var(--ep),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sbar-l{font-size:.65rem;color:rgba(237,232,255,.3);letter-spacing:2px;text-transform:uppercase;margin-top:.18rem}
+
+/* ═══════════════════════ PAIN SECTION ═══════════════════════ */
+.pain{background:linear-gradient(180deg,transparent,rgba(255,0,80,.018) 50%,transparent)}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.pcard{padding:1.7rem;background:var(--glass);border:1px solid rgba(255,255,255,.06);border-radius:18px;text-align:center;transition:.35s}
+.pcard:hover{border-color:rgba(255,63,203,.2);transform:translateY(-4px)}
+.picon{font-size:2rem;display:block;margin-bottom:.7rem}
+.ptitle{font-family:'Orbitron',sans-serif;font-size:.72rem;color:rgba(255,63,203,.75);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:.45rem}
+.ptext{font-size:.82rem;color:rgba(237,232,255,.4);line-height:1.65}
+
+/* ═══════════════════════ MODULES ═══════════════════════ */
+.mods-g{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.mcard{padding:2.5rem;background:var(--glass);border:1px solid var(--gb);border-radius:24px;position:relative;overflow:hidden;transition:all .45s cubic-bezier(.23,1,.32,1);opacity:0;transform:translateY(28px)}
+.mcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px 3px 0 0;transform:scaleX(0);transform-origin:left;transition:.45s}
+.mca::before{background:linear-gradient(90deg,var(--pink),var(--ep),var(--cyan))}
+.mcb::before{background:linear-gradient(90deg,var(--cyan),var(--ep),var(--gold))}
+.mcard::after{content:'';position:absolute;bottom:-70px;right:-70px;width:200px;height:200px;border-radius:50%;opacity:.09;transition:.45s}
+.mca::after{background:var(--pink)}
+.mcb::after{background:var(--cyan)}
+.mcard:hover::before{transform:scaleX(1)}
+.mcard:hover::after{transform:scale(2)}
+.mcard:hover{transform:translateY(-10px)!important;box-shadow:0 28px 75px rgba(102,0,255,.22);border-color:rgba(156,63,255,.5)}
+.mnum{font-family:'Orbitron',sans-serif;font-size:4.5rem;font-weight:900;color:rgba(255,255,255,.04);line-height:1;position:absolute;top:14px;right:18px}
+.mico{font-size:2rem;display:block;margin-bottom:.85rem}
+.mbadge{font-family:'Orbitron',sans-serif;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;padding:.22rem .75rem;border-radius:20px;display:inline-block;margin-bottom:.75rem;font-weight:700}
+.mba{background:rgba(255,63,203,.1);color:var(--pink);border:1px solid rgba(255,63,203,.28)}
+.mbb{background:rgba(0,229,255,.07);color:var(--cyan);border:1px solid rgba(0,229,255,.22)}
+.mtitle{font-family:'Cinzel Decorative',serif;font-size:1.05rem;color:var(--white);margin-bottom:.85rem;line-height:1.35}
+.mlist{list-style:none;margin-bottom:1.4rem}
+.mlist li{font-size:.81rem;color:rgba(237,232,255,.5);padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.04);display:flex;gap:.65rem;align-items:flex-start;line-height:1.45}
+.mlist li::before{flex-shrink:0}
+.mca .mlist li::before{content:'›';color:var(--pink)}
+.mcb .mlist li::before{content:'›';color:var(--cyan)}
+.mtools{display:flex;flex-wrap:wrap;gap:.38rem}
+.mtool{padding:.22rem .7rem;border-radius:20px;font-size:.6rem;font-family:'Orbitron',sans-serif;font-weight:700;letter-spacing:.4px}
+.mtv{background:rgba(255,63,203,.09);border:1px solid rgba(255,63,203,.28);color:var(--pink)}
+.mtc{background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.22);color:var(--cyan)}
+
+/* ═══════════════════════ VIDEO SECTION ═══════════════════════ */
+.vs{background:linear-gradient(180deg,transparent,rgba(102,0,255,.04) 50%,transparent)}
+.vwrap{position:relative;max-width:820px;margin:0 auto;border-radius:22px;overflow:hidden;border:1px solid rgba(156,63,255,.28);box-shadow:0 0 70px rgba(102,0,255,.2),0 35px 90px rgba(0,0,0,.55)}
+.vph{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,rgba(8,2,26,1),rgba(18,4,38,1));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;cursor:pointer;position:relative;overflow:hidden;transition:.3s}
+.vph::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(102,0,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(102,0,255,.05) 1px,transparent 1px);background-size:28px 28px}
+.vph-ring{position:absolute;width:160px;height:160px;border:1px solid rgba(156,63,255,.15);border-radius:50%;animation:vpring 4s ease-in-out infinite}
+.vph-ring2{width:240px;height:240px;animation-delay:.8s;border-color:rgba(0,229,255,.08)}
+@keyframes vpring{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.1);opacity:.9}}
+.vplay{width:78px;height:78px;background:linear-gradient(135deg,var(--purple),var(--ep));border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;box-shadow:0 0 45px rgba(102,0,255,.55);transition:.35s}
+.vplay::after{content:'▶';font-size:1.5rem;margin-left:5px;color:#fff}
+.vph:hover .vplay{transform:scale(1.12);box-shadow:0 0 70px rgba(156,63,255,.9)}
+.vtxt{font-family:'Orbitron',sans-serif;font-size:.72rem;color:rgba(237,232,255,.35);letter-spacing:2px;position:relative;z-index:2}
+.vph iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+/* ⬆ Replace .vph content with: <iframe src="https://www.youtube.com/embed/TON_ID?autoplay=1&rel=0" allowfullscreen></iframe> */
+
+/* ═══════════════════════ COMMUNITY ═══════════════════════ */
+.comm{background:linear-gradient(180deg,transparent,rgba(0,229,255,.02) 50%,transparent)}
+.cbox{background:linear-gradient(135deg,rgba(102,0,255,.09),rgba(0,229,255,.04));border:1px solid rgba(156,63,255,.25);border-radius:28px;padding:3rem;position:relative;overflow:hidden}
+.cbox::before{content:'';position:absolute;inset:-1px;border-radius:28px;background:linear-gradient(135deg,rgba(156,63,255,.15),transparent 55%,rgba(0,229,255,.08));z-index:-1}
+.ch{display:flex;align-items:center;gap:.85rem;margin-bottom:.5rem;flex-wrap:wrap}
+.cbadge{padding:.3rem .95rem;background:linear-gradient(135deg,var(--purple),var(--ep));border-radius:50px;font-family:'Orbitron',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:1.5px;color:#fff}
+.cfree{padding:.25rem .85rem;background:rgba(0,230,118,.09);border:1px solid rgba(0,230,118,.28);border-radius:50px;font-family:'Orbitron',sans-serif;font-size:.58rem;font-weight:700;color:var(--green);letter-spacing:2px}
+.ctitle{font-family:'Cinzel Decorative',serif;font-size:1.5rem;color:var(--white);margin-bottom:.45rem}
+.csub{font-size:.88rem;color:rgba(237,232,255,.42);margin-bottom:2rem;line-height:1.75;font-style:italic}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;margin-bottom:1.7rem}
+.titem{display:flex;align-items:center;gap:.7rem;padding:.85rem 1rem;background:rgba(255,255,255,.022);border:1px solid rgba(140,60,255,.12);border-radius:11px;transition:.3s}
+.titem:hover{border-color:rgba(156,63,255,.32);background:rgba(156,63,255,.055);transform:translateX(3px)}
+.tdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dp{background:var(--ep);box-shadow:0 0 7px var(--ep)}
+.dc{background:var(--cyan);box-shadow:0 0 7px var(--cyan)}
+.dg{background:var(--gold);box-shadow:0 0 7px var(--gold)}
+.dpk{background:var(--pink);box-shadow:0 0 7px var(--pink)}
+.dgr{background:var(--green);box-shadow:0 0 7px var(--green)}
+.tname{font-size:.78rem;font-weight:600;color:rgba(237,232,255,.68)}
+.meru{padding:1.1rem 1.4rem;background:linear-gradient(135deg,rgba(255,210,0,.11),rgba(255,149,0,.06));border:1px solid rgba(255,210,0,.32);border-radius:14px;display:flex;align-items:center;gap:.95rem}
+.merui{font-size:1.9rem}
+.meru h4{font-family:'Orbitron',sans-serif;font-size:.68rem;color:var(--gold);letter-spacing:1.5px;margin-bottom:.28rem}
+.meru p{font-size:.72rem;color:rgba(255,210,0,.48);line-height:1.4}
+
+/* ═══════════════════════ FORMULA ═══════════════════════ */
+.formula{padding:3.5rem 5rem;z-index:1;position:relative}
+.fwrap{max-width:780px;margin:0 auto;display:flex;align-items:stretch}
+.fblock{flex:1;text-align:center;padding:1.1rem .8rem;background:rgba(255,255,255,.022);border:1px solid rgba(140,60,255,.16)}
+.fblock:first-child{border-radius:14px 0 0 14px}
+.fblock:last-child{border-radius:0 14px 14px 0}
+.fsep{display:flex;align-items:center;justify-content:center;padding:0 .9rem;font-size:1.4rem;color:var(--cyan);font-weight:900;flex-shrink:0;background:rgba(255,255,255,.01);border-top:1px solid rgba(140,60,255,.16);border-bottom:1px solid rgba(140,60,255,.16)}
+.flabel{font-size:.58rem;color:rgba(237,232,255,.28);letter-spacing:2px;text-transform:uppercase;margin-bottom:.28rem}
+.fval{font-family:'Cinzel Decorative',serif;font-size:.82rem;color:var(--white)}
+.fval.sp{background:linear-gradient(135deg,var(--cyan),var(--ep));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* ═══════════════════════ PRICING ═══════════════════════ */
+.pricebox{max-width:520px;margin:0 auto;padding:3rem;background:linear-gradient(160deg,rgba(102,0,255,.11),rgba(0,229,255,.035));border:1px solid rgba(156,63,255,.28);border-radius:28px;text-align:center;position:relative;overflow:hidden}
+.pricebox::before{content:'';position:absolute;inset:-1px;border-radius:28px;background:linear-gradient(135deg,rgba(156,63,255,.2),transparent,rgba(0,229,255,.12));z-index:-1}
+.pbadge{display:inline-block;padding:.38rem 1.1rem;background:linear-gradient(135deg,var(--pink),var(--purple));border-radius:50px;font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:1.1rem}
+.pamt{font-family:'Orbitron',sans-serif;font-size:4.2rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--amber));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.pcur{font-size:.85rem;color:rgba(255,210,0,.48);letter-spacing:2px;margin-bottom:1.8rem}
+.plist{list-style:none;text-align:left;margin-bottom:1.8rem}
+.plist li{padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.045);display:flex;align-items:center;gap:.65rem;font-size:.86rem;color:rgba(237,232,255,.68)}
+.plist li::before{content:'✦';color:var(--cyan);flex-shrink:0;font-size:.65rem}
+
+/* ═══════════════════════ FORM ═══════════════════════ */
+.regsec{background:linear-gradient(180deg,transparent,rgba(102,0,255,.04) 50%,transparent)}
+.regcard{max-width:640px;margin:0 auto;padding:3rem;background:rgba(255,255,255,.022);border:1px solid rgba(140,60,255,.2);border-radius:28px;backdrop-filter:blur(18px)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:.9rem}
+.frow.full{grid-template-columns:1fr}
+.fg{display:flex;flex-direction:column;gap:.35rem}
+.fg label{font-size:.68rem;font-family:'Orbitron',sans-serif;color:rgba(0,229,255,.65);letter-spacing:1.5px;text-transform:uppercase}
+.fg input,.fg select,.fg textarea{padding:.82rem 1.05rem;background:rgba(255,255,255,.035);border:1px solid rgba(140,60,255,.18);border-radius:10px;color:var(--white);font-family:'Exo 2',sans-serif;font-size:.88rem;outline:none;transition:.3s;-webkit-appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(0,229,255,.48);background:rgba(0,229,255,.035);box-shadow:0 0 14px rgba(0,229,255,.1)}
+.fg input::placeholder{color:rgba(237,232,255,.22)}
+.fg select option{background:#08021a;color:var(--white)}
+.fg textarea{resize:vertical;min-height:82px}
+.fconsent{display:flex;align-items:flex-start;gap:.75rem;font-size:.75rem;color:rgba(237,232,255,.38);line-height:1.55;margin:.5rem 0 1.4rem;cursor:pointer}
+.fconsent input{margin-top:3px;accent-color:var(--ep);cursor:pointer}
+.bsubmit{width:100%;padding:1.1rem;background:linear-gradient(135deg,var(--purple),var(--ep));border:none;border-radius:50px;color:#fff;font-family:'Orbitron',sans-serif;font-size:.8rem;font-weight:700;cursor:pointer;letter-spacing:1.5px;box-shadow:0 5px 32px rgba(102,0,255,.48);transition:.3s;position:relative;overflow:hidden}
+.bsubmit::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);transition:.55s}
+.bsubmit:hover::after{left:100%}
+.bsubmit:hover{transform:translateY(-3px);box-shadow:0 10px 52px rgba(156,63,255,.75)}
+.bsubmit:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.wa-note{text-align:center;margin-top:1rem;font-size:.72rem;color:rgba(237,232,255,.3);display:flex;align-items:center;justify-content:center;gap:.4rem}
+.sucbox{display:none;text-align:center;padding:2rem;animation:fu .5s ease}
+.sucbox .sci{font-size:3.2rem;display:block;margin-bottom:.9rem}
+.sucbox h3{font-family:'Cinzel Decorative',serif;font-size:1.25rem;color:var(--green);margin-bottom:.45rem}
+.sucbox p{color:rgba(237,232,255,.45);font-size:.84rem;line-height:1.6}
+
+/* ═══════════════════════ FOOTER ═══════════════════════ */
+footer{position:relative;z-index:1;text-align:center;padding:3rem 2rem;border-top:1px solid rgba(140,60,255,.1)}
+.flogo{font-family:'Cinzel Decorative',serif;font-size:1.3rem;color:rgba(156,63,255,.45);letter-spacing:4px;display:block;margin-bottom:.4rem}
+.fsig{font-family:'Dancing Script',cursive;font-size:1.1rem;color:rgba(0,229,255,.38);margin-bottom:.4rem}
+.fcontacts{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:.8rem}
+.fcontact{font-size:.75rem;color:rgba(237,232,255,.28);display:flex;align-items:center;gap:.4rem}
+footer small{color:rgba(237,232,255,.15);font-size:.65rem;letter-spacing:1px}
+
+/* ═══════════════════════ ADMIN PANEL ═══════════════════════ */
+#adm{display:none;position:fixed;inset:0;z-index:20000;background:#02010a;overflow-y:auto}
+.anav{position:sticky;top:0;background:rgba(2,1,10,.97);backdrop-filter:blur(20px);border-bottom:1px solid rgba(140,60,255,.18);padding:.9rem 2rem;display:flex;align-items:center;justify-content:space-between;z-index:10}
+.alogo{font-family:'Orbitron',sans-serif;font-size:.95rem;font-weight:900;background:linear-gradient(90deg,var(--ep),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:3px}
+.abadge{padding:.22rem .7rem;background:rgba(255,0,0,.12);border:1px solid rgba(255,0,0,.3);border-radius:4px;font-family:'Orbitron',sans-serif;font-size:.55rem;color:#ff6666;letter-spacing:1px}
+.aclose{padding:.48rem 1.1rem;background:rgba(255,60,60,.12);border:1px solid rgba(255,60,60,.28);border-radius:8px;color:#ff6666;font-family:'Orbitron',sans-serif;font-size:.65rem;cursor:pointer;transition:.3s}
+.aclose:hover{background:rgba(255,60,60,.22)}
+.abody{padding:2rem;max-width:1300px;margin:0 auto}
+.atitle{font-family:'Cinzel Decorative',serif;font-size:1.7rem;color:var(--white);margin-bottom:.25rem}
+.asub{color:rgba(237,232,255,.3);font-size:.78rem;margin-bottom:2.5rem}
+/* Live indicator */
+.alive{display:inline-flex;align-items:center;gap:.5rem;padding:.25rem .8rem;background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.25);border-radius:20px;font-size:.65rem;color:var(--green);letter-spacing:1px;margin-left:1rem}
+.alive::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 6px var(--green);animation:blink 1s ease-in-out infinite}
+/* Stat cards */
+.scards{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:2.2rem}
+.scard{padding:1.4rem;border-radius:14px;border:1px solid;position:relative;overflow:hidden;transition:.3s}
+.scard:hover{transform:translateY(-2px)}
+.scb{background:rgba(0,229,255,.04);border-color:rgba(0,229,255,.18)}
+.scp{background:rgba(156,63,255,.05);border-color:rgba(156,63,255,.18)}
+.scg{background:rgba(255,210,0,.05);border-color:rgba(255,210,0,.18)}
+.scgr{background:rgba(0,230,118,.05);border-color:rgba(0,230,118,.18)}
+.scpk{background:rgba(255,63,203,.04);border-color:rgba(255,63,203,.18)}
+.scr{background:rgba(255,80,80,.04);border-color:rgba(255,80,80,.18)}
+.slbl{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:.38rem}
+.sl-b{color:rgba(0,229,255,.65)} .sl-p{color:rgba(156,63,255,.65)} .sl-g{color:rgba(255,210,0,.65)} .sl-gr{color:rgba(0,230,118,.65)} .sl-pk{color:rgba(255,63,203,.65)} .sl-r{color:rgba(255,80,80,.65)}
+.snum{font-family:'Orbitron',sans-serif;font-size:1.85rem;font-weight:900;color:var(--white);line-height:1}
+.strend{font-size:.68rem;color:rgba(237,232,255,.28);margin-top:.28rem}
+/* Section blocks */
+.asec{background:rgba(255,255,255,.018);border:1px solid rgba(140,60,255,.1);border-radius:14px;padding:1.4rem;margin-bottom:1.4rem}
+.asectl{font-family:'Orbitron',sans-serif;font-size:.72rem;color:var(--cyan);letter-spacing:2px;text-transform:uppercase;margin-bottom:1.1rem;display:flex;align-items:center;gap:.5rem}
+.asectl::before{content:'';width:3px;height:13px;background:var(--cyan);border-radius:2px}
+/* Progress bars */
+.pbitem{margin-bottom:.9rem}
+.pblbl{display:flex;justify-content:space-between;font-size:.75rem;color:rgba(237,232,255,.5);margin-bottom:.35rem}
+.pbbar{height:5px;background:rgba(255,255,255,.055);border-radius:3px;overflow:hidden}
+.pbfill{height:100%;border-radius:3px;transition:width 1.2s ease}
+.pbc{background:linear-gradient(90deg,var(--purple),var(--cyan))}
+.pbg{background:linear-gradient(90deg,var(--green),var(--cyan))}
+.pbp{background:linear-gradient(90deg,var(--ep),var(--pink))}
+.pbo{background:linear-gradient(90deg,var(--gold),var(--amber))}
+/* Table */
+.rtable{width:100%;border-collapse:collapse}
+.rtable th{padding:.65rem 1rem;text-align:left;font-family:'Orbitron',sans-serif;font-size:.58rem;letter-spacing:2px;color:rgba(0,229,255,.55);border-bottom:1px solid rgba(140,60,255,.18);background:rgba(0,229,255,.035);white-space:nowrap}
+.rtable td{padding:.7rem 1rem;font-size:.77rem;color:rgba(237,232,255,.6);border-bottom:1px solid rgba(255,255,255,.035)}
+.rtable tr:hover td{background:rgba(156,63,255,.045)}
+.tnew{display:inline-block;padding:.12rem .45rem;background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.28);border-radius:4px;font-size:.58rem;color:var(--green);font-weight:700}
+.twarm{background:rgba(255,210,0,.08);border-color:rgba(255,210,0,.25);color:var(--gold)}
+/* Empty state */
+.tempty{text-align:center;padding:2rem;color:rgba(237,232,255,.25);font-size:.82rem}
+/* Actions */
+.aacts{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.abtn{padding:.58rem 1.3rem;border-radius:8px;font-family:'Orbitron',sans-serif;font-size:.62rem;font-weight:700;cursor:pointer;letter-spacing:.8px;transition:.3s;border:1px solid}
+.ab1{background:rgba(0,229,255,.09);border-color:rgba(0,229,255,.28);color:var(--cyan)}
+.ab1:hover{background:rgba(0,229,255,.18)}
+.ab2{background:rgba(0,230,118,.08);border-color:rgba(0,230,118,.25);color:var(--green)}
+.ab2:hover{background:rgba(0,230,118,.16)}
+.ab3{background:rgba(255,80,80,.08);border-color:rgba(255,80,80,.25);color:#ff8888}
+.ab3:hover{background:rgba(255,80,80,.16)}
+/* Admin secret hint */
+.ahint{position:fixed;bottom:20px;right:20px;font-size:.6rem;color:rgba(237,232,255,.08);letter-spacing:1px;z-index:500;user-select:none}
+
+/* ═══════════════════════ MOBILE ═══════════════════════ */
+@media(max-width:900px){
+  nav{padding:.9rem 1.5rem}nav.s{padding:.6rem 1.5rem}
+  .nlinks{display:none}
+  .si{padding:5rem 1.5rem}
+  .hero .hcontent{padding:0 1.2rem}
+  .pain-grid,.mods-g,.tg,.scards{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+  .sbar{padding:1.8rem 1.5rem}.sbar-g{grid-template-columns:repeat(2,1fr)}
+  .formula{padding:2.5rem 1.5rem}
+  .regcard,.cbox,.pricebox{padding:1.8rem 1.2rem}
+  .fcontacts{gap:1rem}
+  .abody{padding:1rem}
+  .scards{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div><div id="cur2"></div>
+<canvas id="bgc"></canvas>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<!-- ═══ NAV ═══ -->
+<nav id="nav">
+  <a class="nlogo" href="#">LEVEL IA</a>
+  <ul class="nlinks">
+    <li><a href="#modules">Modules</a></li>
+    <li><a href="#video">Présentation</a></li>
+    <li><a href="#communaute">Communauté</a></li>
+    <li><a href="#inscription">S'inscrire</a></li>
+  </ul>
+  <button class="ncta" onclick="scrollTo('#inscription')">Rejoindre ✦</button>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hbg">
+    <div class="hgrid"></div>
+    <div class="hradial"></div>
+    <div class="hovl"></div>
+    <div class="forb fo1"></div>
+    <div class="forb fo2"></div>
+    <div class="forb fo3"></div>
+  </div>
+  <div class="hcontent">
+    <div class="hbadge">⚡ Pré-inscription ouverte maintenant</div>
+    <p class="hpre">La formation qui va tout changer pour toi</p>
+    <h1 class="htitle">
+      <span class="htl">LEVEL</span>
+      <span class="htia">IA</span>
+    </h1>
+    <p class="hem">
+      Et si demain, tu créais des vidéos qui font<br>
+      <strong>des millions de vues</strong> — depuis Haïti, avec ton téléphone ?
+    </p>
+    <div class="hhooks">
+      <span class="hhook">Zéro expérience requise</span>
+      <span class="hhook">Résultats dès le module 1</span>
+      <span class="hhook">Communauté d'élite incluse</span>
+      <span class="hhook">Carte Meru internationale</span>
+    </div>
+    <div class="hbtns">
+      <a class="bpri" href="#inscription">Je veux changer ma vie →</a>
+      <a class="bsec" href="#video">Voir la présentation</a>
+    </div>
+    <div class="hprice">
+      <span class="hpamt">2 000 GOURDES</span>
+      <span class="hpsub">MonCash · NatCash · Formation complète</span>
+    </div>
+  </div>
+  <div class="scrollind"><span class="si-txt">Découvrir</span><div class="si-line"></div></div>
+</section>
+
+<!-- ═══ STATS BAR ═══ -->
+<div class="sbar rv">
+  <div class="sbar-g">
+    <div class="sbar-item"><div class="sbar-n" data-t="2">0</div><div class="sbar-l">Modules Complets</div></div>
+    <div class="sbar-item"><div class="sbar-n" data-t="11">0</div><div class="sbar-l">Outils IA Maîtrisés</div></div>
+    <div class="sbar-item"><div class="sbar-n" data-t="2000">0</div><div class="sbar-l">Gourdes Seulement</div></div>
+    <div class="sbar-item"><div class="sbar-n">PRIME</div><div class="sbar-l">Communauté VIP</div></div>
+  </div>
+</div>
+
+<!-- ═══ PAIN SECTION ═══ -->
+<section class="pain rv" id="pain">
+  <div class="si">
+    <div class="sh">
+      <div class="stag">Tu te reconnais ?</div>
+      <h2 class="stitle">Ce que tu ressens chaque jour...</h2>
+      <div class="sdiv"></div>
+      <p class="ssub">Tu n'es pas seul. Et tout ça va changer aujourd'hui.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pcard"><span class="picon">😤</span><div class="ptitle">Tu vois d'autres exploser</div><p class="ptext">Tu regardes des créateurs faire des millions de vues avec l'IA. Tu sais que toi aussi tu peux. Mais tu ne sais pas par où commencer.</p></div>
+      <div class="pcard"><span class="picon">💸</span><div class="ptitle">Les outils te sont inaccessibles</div><p class="ptext">Pas de carte bancaire internationale. Pas d'accès aux meilleurs outils IA. Tu te sens exclu du game mondial. Ça, c'est terminé avec LEVEL IA.</p></div>
+      <div class="pcard"><span class="picon">🌀</span><div class="ptitle">Tu es perdu dans l'IA</div><p class="ptext">Trop d'outils, trop d'informations contradictoires. Tu ne sais pas quoi utiliser ni comment. Il te faut une méthode. La méthode RCCE.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MODULES ═══ -->
+<section id="modules" class="rv">
+  <div class="si">
+    <div class="sh">
+      <div class="stag">Programme Complet</div>
+      <h2 class="stitle">Deux Modules. Une Transformation.</h2>
+      <div class="sdiv"></div>
+      <p class="ssub">Tu repars créateur complet — vidéo ET visuel — armé pour dominer ta niche.</p>
+    </div>
+    <div class="mods-g">
+      <div class="mcard mca">
+        <div class="mnum">A</div>
+        <span class="mico">🎬</span>
+        <span class="mbadge mba">Module A</span>
+        <h3 class="mtitle">Vidéos Animées Fruits Ultra Cool</h3>
+        <ul class="mlist">
+          <li>Créer des personnages fruits anthropomorphiques viraux</li>
+          <li>Animer avec VEO3, Kling AI & Flow — niveau pro</li>
+          <li>Scénarios viraux avec ChatGPT + méthode RCCE exclusive</li>
+          <li>Construire une audience de 0 à des milliers d'abonnés</li>
+          <li>Stratégie de publication & monétisation immédiate</li>
+        </ul>
+        <div class="mtools">
+          <span class="mtool mtv">VEO3</span><span class="mtool mtv">Kling AI</span><span class="mtool mtv">Flow</span><span class="mtool mtc">ChatGPT</span><span class="mtool mtc">Gemini</span>
+        </div>
+      </div>
+      <div class="mcard mcb">
+        <div class="mnum">B</div>
+        <span class="mico">🎨</span>
+        <span class="mbadge mbb">Module B</span>
+        <h3 class="mtitle">Super Visuels IA Pro — Niveau Agence</h3>
+        <ul class="mlist">
+          <li>Flyers & affiches dignes des plus grandes agences mondiales</li>
+          <li>Retouche photo IA — skin, lumière, background cinéma</li>
+          <li>Templates réutilisables pour automatiser ta production</li>
+          <li>Créer des assets pour clients haïtiens & revenus freelance</li>
+          <li>Méthode A.C.C.É.L. pour des visuels cinématographiques</li>
+        </ul>
+        <div class="mtools">
+          <span class="mtool mtc">Canva Pro</span><span class="mtool mtc">Freepik</span><span class="mtool mtc">Adobe AI</span><span class="mtool mtc">Nano Banana</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VIDEO SECTION ═══ -->
+<section id="video" class="vs rv">
+  <div class="si">
+    <div class="sh">
+      <div class="stag">Présentation Officielle</div>
+      <h2 class="stitle">Regarde. Comprends. Décide.</h2>
+      <div class="sdiv"></div>
+      <p class="ssub">5 minutes qui peuvent changer ta trajectoire pour toujours.</p>
+    </div>
+    <div class="vwrap">
+      <!-- 🔴 REMPLACE CE BLOC par: <iframe src="https://www.youtube.com/embed/TON_VIDEO_ID?rel=0" allowfullscreen></iframe> -->
+      <div class="vph" id="vph" onclick="playVideo()">
+        <div class="vph-ring"></div>
+        <div class="vph-ring vph-ring2"></div>
+        <div class="vplay"></div>
+        <p class="vtxt">Clique pour lancer la présentation LEVEL IA</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COMMUNITY ═══ -->
+<section id="communaute" class="comm rv">
+  <div class="si">
+    <div class="sh">
+      <div class="stag">Écosystème d'Élite</div>
+      <h2 class="stitle">La Communauté PRIME LEVEL IA</h2>
+      <div class="sdiv"></div>
+      <p class="ssub">"Rejoindre est gratuit. Ce que tu trouves à l'intérieur est sans prix."</p>
+    </div>
+    <div class="cbox">
+      <div class="ch"><span class="cbadge">✦ Communauté PRIME</span><span class="cfree">ADHÉSION GRATUITE</span></div>
+      <h3 class="ctitle">Level IA — Un Écosystème de Pouvoir</h3>
+      <p class="csub">Ce n'est pas un simple groupe WhatsApp. C'est un réseau d'élite où les créateurs montent ensemble. Un accélérateur de vie. Un avantage compétitif permanent.</p>
+      <div class="tg">
+        <div class="titem"><div class="tdot dp"></div><span class="tname">Canva Pro</span></div>
+        <div class="titem"><div class="tdot dc"></div><span class="tname">ElevenLabs</span></div>
+        <div class="titem"><div class="tdot dg"></div><span class="tname">ChatGPT Business</span></div>
+        <div class="titem"><div class="tdot dpk"></div><span class="tname">CapCut Pro</span></div>
+        <div class="titem"><div class="tdot dgr"></div><span class="tname">Kling AI</span></div>
+        <div class="titem"><div class="tdot dp"></div><span class="tname">Suno Music</span></div>
+        <div class="titem"><div class="tdot dc"></div><span class="tname">TopView</span></div>
+        <div class="titem"><div class="tdot dg"></div><span class="tname">Freepik Premium</span></div>
+        <div class="titem"><div class="tdot dpk"></div><span class="tname">Adobe Creative</span></div>
+      </div>
+      <div class="meru">
+        <span class="merui">💳</span>
+        <div>
+          <h4>CARTE MERU INTERNATIONALE — Offerte par Level IA</h4>
+          <p>Accède à tous les outils premium du monde entier, depuis Haïti. Fini les barrières. LEVEL IA te donne cette opportunité.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FORMULA ═══ -->
+<div class="formula rv">
+  <div class="fwrap">
+    <div class="fblock"><div class="flabel">Compétences</div><div class="fval">La Formation</div></div>
+    <div class="fsep">+</div>
+    <div class="fblock"><div class="flabel">Les Armes</div><div class="fval">La Communauté</div></div>
+    <div class="fsep">=</div>
+    <div class="fblock"><div class="flabel">Résultat</div><div class="fval sp">Rien ne t'arrête</div></div>
+  </div>
+</div>
+
+<!-- ═══ PRICING ═══ -->
+<section id="tarif" class="rv">
+  <div class="si">
+    <div class="sh">
+      <div class="stag">Investissement</div>
+      <h2 class="stitle">Un Prix. Une Décision. Une Vie.</h2>
+      <div class="sdiv"></div>
+    </div>
+    <div class="pricebox">
+      <div class="pbadge">✦ Offre de Lancement</div>
+      <div class="pamt">2 000</div>
+      <div class="pcur">GOURDES · MonCash & NatCash</div>
+      <ul class="plist">
+        <li>Module A complet — Vidéos Fruits Animées</li>
+        <li>Module B complet — Visuels IA Pro</li>
+        <li>Méthode RCCE & A.C.C.É.L. exclusives</li>
+        <li>Accès Communauté PRIME Level IA (Gratuit)</li>
+        <li>Opportunité Carte Meru Internationale</li>
+        <li>Support direct WhatsApp avec Angelin</li>
+        <li>Bonus Fruit Story Prompt Exclusif</li>
+      </ul>
+      <a href="#inscription" class="bpri" style="display:block;text-align:center">Je m'inscris maintenant →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INSCRIPTION FORM ═══ -->
+<section id="inscription" class="regsec rv">
+  <div class="si">
+    <div class="sh">
+      <div class="stag">Rejoins Level IA</div>
+      <h2 class="stitle">Un Formulaire. Un Click. Un Tournant.</h2>
+      <div class="sdiv"></div>
+      <p class="ssub">Remplis ci-dessous. Angelin te contacte directement sur WhatsApp.</p>
+    </div>
+    <div class="regcard">
+      <div id="regform">
+        <div class="frow">
+          <div class="fg"><label>Prénom *</label><input type="text" id="f-prenom" placeholder="Ton prénom" required></div>
+          <div class="fg"><label>Nom *</label><input type="text" id="f-nom" placeholder="Ton nom" required></div>
+        </div>
+        <div class="frow full">
+          <div class="fg"><label>Numéro WhatsApp *</label><input type="tel" id="f-tel" placeholder="+509 xxxx-xxxx" required></div>
+        </div>
+        <div class="frow full">
+          <div class="fg"><label>Email</label><input type="email" id="f-email" placeholder="ton@email.com"></div>
+        </div>
+        <div class="frow">
+          <div class="fg">
+            <label>Ville *</label>
+            <select id="f-ville">
+              <option value="">Sélectionner...</option>
+              <option>Port-au-Prince</option><option>Pétion-Ville</option><option>Delmas</option>
+              <option>Cap-Haïtien</option><option>Gonaïves</option><option>Les Cayes</option>
+              <option>Jacmel</option><option>Autre ville en Haïti</option><option>Diaspora</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Niveau IA actuel</label>
+            <select id="f-niveau">
+              <option value="">Sélectionner...</option>
+              <option>Débutant complet</option><option>J'ai déjà testé quelques outils</option>
+              <option>Intermédiaire</option><option>Avancé</option>
+            </select>
+          </div>
+        </div>
+        <div class="frow full">
+          <div class="fg"><label>Pourquoi LEVEL IA te parle ? (optionnel)</label><textarea id="f-msg" placeholder="Partage ta motivation..."></textarea></div>
+        </div>
+        <div class="frow">
+          <div class="fg">
+            <label>Moyen de paiement *</label>
+            <select id="f-pay">
+              <option value="">Sélectionner...</option>
+              <option>MonCash</option><option>NatCash</option><option>Virement bancaire</option><option>Autre</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label>Comment tu as entendu parler ?</label>
+            <select id="f-source">
+              <option value="">Sélectionner...</option>
+              <option>Facebook</option><option>Instagram</option><option>TikTok</option>
+              <option>WhatsApp</option><option>Un ami</option><option>YouTube</option><option>Autre</option>
+            </select>
+          </div>
+        </div>
+        <label class="fconsent"><input type="checkbox" id="f-consent"> J'accepte d'être contacté par Angelin sur WhatsApp concernant ma pré-inscription à LEVEL IA et aux opportunités de la communauté PRIME.</label>
+        <button class="bsubmit" onclick="submitForm()">🚀 Envoyer ma pré-inscription</button>
+        <div class="wa-note">📱 Tu seras redirigé directement sur WhatsApp avec toutes tes infos</div>
+      </div>
+      <div class="sucbox" id="sucbox">
+        <span class="sci">🎉</span>
+        <h3>Bienvenue dans LEVEL IA !</h3>
+        <p>Ta pré-inscription a été envoyée à Angelin sur WhatsApp. Il va te contacter très bientôt pour confirmer et finaliser ton inscription.<br><br>Tu as fait le bon choix. Prépare-toi à changer de niveau. ✦</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <span class="flogo">LEVEL IA</span>
+  <p class="fsig">Par Angelin — Le Formateur IA</p>
+  <div class="fcontacts">
+    <span class="fcontact">📱 WhatsApp : +509 4395-3915</span>
+    <span class="fcontact">✉️ angelinduqueres0221@gmail.com</span>
+  </div>
+  <small>© 2026 Level IA · Tous droits réservés · Haïti</small>
+</footer>
+
+<!-- ═══ ADMIN HINT ═══ -->
+<div class="ahint">Admin : tape "ANGELIN" pour accéder au dashboard</div>
+
+<!-- ═══ ADMIN PANEL ═══ -->
+<div id="adm">
+  <div class="anav">
+    <div style="display:flex;align-items:center;gap:.8rem">
+      <span class="alogo">LEVEL IA · ADMIN</span>
+      <span class="abadge">CONFIDENTIEL</span>
+      <span class="alive">EN DIRECT</span>
+    </div>
+    <div style="display:flex;gap:.7rem;align-items:center">
+      <span style="font-size:.65rem;color:rgba(237,232,255,.28)" id="atime"></span>
+      <button class="aclose" onclick="closeAdmin()">✕ Fermer</button>
+    </div>
+  </div>
+  <div class="abody">
+    <div style="display:flex;align-items:baseline;gap:1rem">
+      <h2 class="atitle">Dashboard Analytics</h2>
+    </div>
+    <p class="asub" id="alastupdated">Mise à jour en temps réel · Session active</p>
+
+    <!-- STAT CARDS -->
+    <div class="scards">
+      <div class="scard scb"><div class="slbl sl-b">Visiteurs Total</div><div class="snum" id="a-visitors">0</div><div class="strend">↑ depuis le lancement</div></div>
+      <div class="scard scgr"><div class="slbl sl-gr">Inscrits</div><div class="snum" id="a-regs">0</div><div class="strend">Pré-inscriptions reçues</div></div>
+      <div class="scard scg"><div class="slbl sl-g">Taux de conversion</div><div class="snum" id="a-conv">0%</div><div class="strend">Visiteurs → Inscrits</div></div>
+      <div class="scard scp"><div class="slbl sl-p">Temps moyen/site</div><div class="snum" id="a-time">0s</div><div class="strend">Durée de session</div></div>
+      <div class="scard scpk"><div class="slbl sl-pk">Clics CTA</div><div class="snum" id="a-cta">0</div><div class="strend">Boutons d'action</div></div>
+      <div class="scard scr"><div class="slbl sl-r">Non-inscrits</div><div class="snum" id="a-bounce">0</div><div class="strend">Ont quitté sans s'inscrire</div></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-bottom:1.4rem">
+      <!-- SCROLL DEPTH -->
+      <div class="asec">
+        <div class="asectl">Profondeur de scroll</div>
+        <div class="pbitem"><div class="pblbl"><span>Hero (0-25%)</span><span id="sc0">0%</span></div><div class="pbbar"><div class="pbfill pbc" id="sb0" style="width:0%"></div></div></div>
+        <div class="pbitem"><div class="pblbl"><span>Modules (25-50%)</span><span id="sc1">0%</span></div><div class="pbbar"><div class="pbfill pbg" id="sb1" style="width:0%"></div></div></div>
+        <div class="pbitem"><div class="pblbl"><span>Communauté (50-75%)</span><span id="sc2">0%</span></div><div class="pbbar"><div class="pbfill pbp" id="sb2" style="width:0%"></div></div></div>
+        <div class="pbitem"><div class="pblbl"><span>Inscription (75-100%)</span><span id="sc3">0%</span></div><div class="pbbar"><div class="pbfill pbo" id="sb3" style="width:0%"></div></div></div>
+      </div>
+
+      <!-- TRAFFIC SOURCES -->
+      <div class="asec">
+        <div class="asectl">Sources de trafic</div>
+        <div class="pbitem"><div class="pblbl"><span>Facebook</span><span id="src0">-</span></div><div class="pbbar"><div class="pbfill pbc" id="srb0" style="width:0%"></div></div></div>
+        <div class="pbitem"><div class="pblbl"><span>WhatsApp</span><span id="src1">-</span></div><div class="pbbar"><div class="pbfill pbg" id="srb1" style="width:0%"></div></div></div>
+        <div class="pbitem"><div class="pblbl"><span>TikTok / Instagram</span><span id="src2">-</span></div><div class="pbbar"><div class="pbfill pbp" id="srb2" style="width:0%"></div></div></div>
+        <div class="pbitem"><div class="pblbl"><span>Direct / Autre</span><span id="src3">-</span></div><div class="pbbar"><div class="pbfill pbo" id="srb3" style="width:0%"></div></div></div>
+      </div>
+    </div>
+
+    <!-- DEVICE + CTA CLICKS -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-bottom:1.4rem">
+      <div class="asec">
+        <div class="asectl">Appareils</div>
+        <div class="pbitem"><div class="pblbl"><span>📱 Mobile</span><span id="dv0">-</span></div><div class="pbbar"><div class="pbfill pbc" id="dvb0" style="width:0%"></div></div></div>
+        <div class="pbitem"><div class="pblbl"><span>💻 Desktop</span><span id="dv1">-</span></div><div class="pbbar"><div class="pbfill pbg" id="dvb1" style="width:0%"></div></div></div>
+        <div class="pbitem"><div class="pblbl"><span>📟 Tablette</span><span id="dv2">-</span></div><div class="pbbar"><div class="pbfill pbp" id="dvb2" style="width:0%"></div></div></div>
+      </div>
+      <div class="asec">
+        <div class="asectl">Clics par bouton CTA</div>
+        <div class="pbitem"><div class="pblbl"><span>Je veux changer ma vie</span><span id="ct0">-</span></div><div class="pbbar"><div class="pbfill pbc" id="ctb0" style="width:0%"></div></div></div>
+        <div class="pbitem"><div class="pblbl"><span>Voir la présentation</span><span id="ct1">-</span></div><div class="pbbar"><div class="pbfill pbg" id="ctb1" style="width:0%"></div></div></div>
+        <div class="pbitem"><div class="pblbl"><span>Je m'inscris maintenant</span><span id="ct2">-</span></div><div class="pbbar"><div class="pbfill pbp" id="ctb2" style="width:0%"></div></div></div>
+        <div class="pbitem"><div class="pblbl"><span>Rejoindre (nav)</span><span id="ct3">-</span></div><div class="pbbar"><div class="pbfill pbo" id="ctb3" style="width:0%"></div></div></div>
+      </div>
+    </div>
+
+    <!-- REGISTRATIONS TABLE -->
+    <div class="asec">
+      <div class="asectl">Liste des Inscrits</div>
+      <div style="overflow-x:auto">
+        <table class="rtable" id="regtable">
+          <thead>
+            <tr>
+              <th>#</th><th>Prénom & Nom</th><th>WhatsApp</th><th>Email</th><th>Ville</th><th>Niveau IA</th><th>Paiement</th><th>Source</th><th>Date</th><th>Statut</th>
+            </tr>
+          </thead>
+          <tbody id="regtbody"><tr><td colspan="10" class="tempty">Aucune inscription encore. Les données apparaîtront ici dès la première inscription.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="aacts">
+      <button class="abtn ab1" onclick="exportCSV()">📥 Exporter CSV</button>
+      <button class="abtn ab2" onclick="exportWhatsApp()">💬 Copier pour WhatsApp</button>
+      <button class="abtn ab3" onclick="clearData()">🗑️ Effacer données</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   ANALYTICS & TRACKING ENGINE
+═══════════════════════════════════════════════════ */
+const A={
+  visitors:0,regs:0,ctaClicks:{},
+  scrollDepth:{0:0,25:0,50:0,75:0,100:0},
+  timeOnSite:0,sessionStart:Date.now(),
+  sources:{facebook:0,whatsapp:0,social:0,direct:0},
+  devices:{mobile:0,desktop:0,tablet:0},
+  registrations:[]
+};
+
+function loadA(){
+  const d=localStorage.getItem('levelia_analytics');
+  if(d){const p=JSON.parse(d);Object.assign(A,p)}
+  // Count this visit
+  A.visitors=(A.visitors||0)+1;
+  // Detect device
+  const ua=navigator.userAgent;
+  if(/tablet|ipad/i.test(ua)){A.devices.tablet=(A.devices.tablet||0)+1}
+  else if(/mobile|android|iphone/i.test(ua)){A.devices.mobile=(A.devices.mobile||0)+1}
+  else{A.devices.desktop=(A.devices.desktop||0)+1}
+  // Detect source (UTM or referrer)
+  const ref=document.referrer.toLowerCase();
+  const url=location.href.toLowerCase();
+  if(url.includes('utm_source=facebook')||ref.includes('facebook')){A.sources.facebook=(A.sources.facebook||0)+1}
+  else if(url.includes('utm_source=whatsapp')||ref.includes('whatsapp')){A.sources.whatsapp=(A.sources.whatsapp||0)+1}
+  else if(/instagram|tiktok|twitter|snapchat/.test(ref)||/social/.test(url)){A.sources.social=(A.sources.social||0)+1}
+  else{A.sources.direct=(A.sources.direct||0)+1}
+  saveA();
+}
+function saveA(){localStorage.setItem('levelia_analytics',JSON.stringify(A))}
+
+// Scroll tracking
+let maxScroll=0;
+window.addEventListener('scroll',()=>{
+  const pct=Math.round(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)||0;
+  if(pct>maxScroll){
+    maxScroll=pct;
+    if(pct>=25)A.scrollDepth[25]=(A.scrollDepth[25]||0)+1;
+    if(pct>=50)A.scrollDepth[50]=(A.scrollDepth[50]||0)+1;
+    if(pct>=75)A.scrollDepth[75]=(A.scrollDepth[75]||0)+1;
+    if(pct>=99)A.scrollDepth[100]=(A.scrollDepth[100]||0)+1;
+    saveA();
+  }
+},{passive:true});
+
+// CTA click tracking
+function trackCTA(name){
+  A.ctaClicks[name]=(A.ctaClicks[name]||0)+1;
+  saveA();
+}
+
+// Track time on site
+setInterval(()=>{
+  A.timeOnSite=(A.timeOnSite||0)+5;
+  saveA();
+},5000);
+
+/* ═══════════════════════════════════════════════════
+   PARTICLE CANVAS
+═══════════════════════════════════════════════════ */
+(function(){
+  const cv=document.getElementById('bgc'),c=cv.getContext('2d');
+  let W,H,pts=[];
+  const resize=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};
+  resize();addEventListener('resize',resize);
+  const cols=['102,0,255','0,229,255','255,210,0','255,63,203','0,230,118'];
+  for(let i=0;i<120;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,s:Math.random()*1.6+.35,a:Math.random()*.38+.06,col:cols[Math.floor(Math.random()*cols.length)]});
+  (function loop(){c.clearRect(0,0,W,H);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;c.beginPath();c.arc(p.x,p.y,p.s,0,Math.PI*2);c.fillStyle=`rgba(${p.col},${p.a})`;c.fill()});for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<100){c.beginPath();c.strokeStyle=`rgba(102,0,255,${.035*(1-d/100)})`;c.lineWidth=.5;c.moveTo(pts[i].x,pts[i].y);c.lineTo(pts[j].x,pts[j].y);c.stroke()}}requestAnimationFrame(loop)})();
+})();
+
+/* ═══════════════════════════════════════════════════
+   CURSOR
+═══════════════════════════════════════════════════ */
+const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function lp(){cx+=(mx-cx)*.14;cy+=(my-cy)*.14;cur2.style.left=cx+'px';cur2.style.top=cy+'px';requestAnimationFrame(lp)})();
+document.querySelectorAll('a,button,.mcard,.titem,.pcard,.ncta,.bpri,.bsec,.bsubmit').forEach(el=>{el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'))});
+
+/* ═══════════════════════════════════════════════════
+   NAV SCROLL
+═══════════════════════════════════════════════════ */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('s',scrollY>80)},{passive:true});
+
+/* ═══════════════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════════════ */
+const rvEls=document.querySelectorAll('.rv');
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vs');ro.unobserve(e.target)}})},{threshold:.07});
+rvEls.forEach(el=>ro.observe(el));
+
+/* ═══════════════════════════════════════════════════
+   COUNTERS
+═══════════════════════════════════════════════════ */
+function cnt(el,t,dur=1800){let s=0;const st=t/(dur/16);const tm=setInterval(()=>{s+=st;if(s>=t){el.textContent=t.toLocaleString();clearInterval(tm)}else el.textContent=Math.floor(s).toLocaleString()},16)}
+const co=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.target.dataset.t){cnt(e.target,+e.target.dataset.t);co.unobserve(e.target)}})},{threshold:.5});
+document.querySelectorAll('[data-t]').forEach(el=>co.observe(el));
+
+/* ═══════════════════════════════════════════════════
+   3D TILT ON MODULE CARDS
+═══════════════════════════════════════════════════ */
+document.querySelectorAll('.mcard').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`translateY(-10px) rotateX(${-y*10}deg) rotateY(${x*10}deg)`;c.style.transformStyle='preserve-3d'});
+  c.addEventListener('mouseleave',()=>c.style.transform='');
+});
+
+/* ═══════════════════════════════════════════════════
+   PARALLAX MOUSE ON HERO ORBS
+═══════════════════════════════════════════════════ */
+document.addEventListener('mousemove',e=>{
+  const xf=(e.clientX/innerWidth-.5)*22,yf=(e.clientY/innerHeight-.5)*22;
+  document.querySelectorAll('.forb').forEach((el,i)=>{const f=(i+1)*.5;el.style.transform=`translateY(${yf*f}px) translateX(${xf*f}px)`});
+});
+
+/* ═══════════════════════════════════════════════════
+   VIDEO PLAYER
+═══════════════════════════════════════════════════ */
+function playVideo(){
+  // 🔴 Replace 'VIDEO_ID' with your actual YouTube video ID
+  const vid='VIDEO_ID';
+  if(vid==='VIDEO_ID'){
+    alert('📹 Remplace VIDEO_ID dans le code par ton vrai ID YouTube !\nExemple: dQw4w9WgXcQ');return;
+  }
+  const vph=document.getElementById('vph');
+  vph.innerHTML=`<iframe src="https://www.youtube.com/embed/${vid}?autoplay=1&rel=0" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:none"></iframe>`;
+  trackCTA('video_play');
+}
+
+/* ═══════════════════════════════════════════════════
+   CTA TRACKING
+═══════════════════════════════════════════════════ */
+function scrollTo(id){document.querySelector(id)?.scrollIntoView({behavior:'smooth'})}
+document.querySelectorAll('.bpri,.btn-pri').forEach(b=>{
+  b.addEventListener('click',()=>trackCTA(b.textContent.trim().substring(0,30)));
+});
+document.querySelector('.ncta')?.addEventListener('click',()=>trackCTA('nav_rejoindre'));
+
+/* ═══════════════════════════════════════════════════
+   FORM SUBMISSION → WHATSAPP
+═══════════════════════════════════════════════════ */
+function submitForm(){
+  const prenom=document.getElementById('f-prenom').value.trim();
+  const nom=document.getElementById('f-nom').value.trim();
+  const tel=document.getElementById('f-tel').value.trim();
+  const email=document.getElementById('f-email').value.trim();
+  const ville=document.getElementById('f-ville').value;
+  const niveau=document.getElementById('f-niveau').value;
+  const msg=document.getElementById('f-msg').value.trim();
+  const pay=document.getElementById('f-pay').value;
+  const source=document.getElementById('f-source').value;
+  const consent=document.getElementById('f-consent').checked;
+  if(!prenom){alert('Entre ton prénom !');return}
+  if(!nom){alert('Entre ton nom !');return}
+  if(!tel){alert('Entre ton numéro WhatsApp !');return}
+  if(!ville){alert('Sélectionne ta ville !');return}
+  if(!pay){alert('Sélectionne ton moyen de paiement !');return}
+  if(!consent){alert('Tu dois accepter d\'être contacté pour continuer !');return}
+  const btn=document.querySelector('.bsubmit');
+  btn.disabled=true;btn.textContent='Envoi en cours...';
+
+  // Save to local analytics
+  const reg={id:Date.now(),prenom,nom,tel,email,ville,niveau,msg,pay,source,date:new Date().toLocaleString('fr-FR'),status:'Nouveau'};
+  A.registrations=A.registrations||[];
+  A.registrations.push(reg);
+  A.regs=(A.regs||0)+1;
+  saveA();
+
+  // Build WhatsApp message
+  const wa_msg=`✦ NOUVELLE PRÉ-INSCRIPTION — LEVEL IA ✦\n\n👤 *Nom:* ${prenom} ${nom}\n📱 *WhatsApp:* ${tel}\n📧 *Email:* ${email||'Non fourni'}\n📍 *Ville:* ${ville}\n🎓 *Niveau IA:* ${niveau||'Non précisé'}\n💳 *Paiement:* ${pay}\n📢 *Source:* ${source||'Non précisée'}\n\n💬 *Motivation:* ${msg||'Non précisée'}\n\n⏰ *Date:* ${new Date().toLocaleString('fr-FR')}\n\n---\n✦ Envoyé depuis le site LEVEL IA`;
+  const encoded=encodeURIComponent(wa_msg);
+  const waUrl=`https://wa.me/50943953915?text=${encoded}`;
+
+  setTimeout(()=>{
+    window.open(waUrl,'_blank');
+    document.getElementById('regform').style.display='none';
+    const sb=document.getElementById('sucbox');
+    sb.style.display='block';
+    trackCTA('form_submitted');
+  },800);
+}
+
+/* ═══════════════════════════════════════════════════
+   ADMIN PANEL — Secret keyboard access
+   Type "ANGELIN" anywhere to open
+═══════════════════════════════════════════════════ */
+let kbuf='';
+document.addEventListener('keydown',e=>{
+  kbuf+=e.key.toUpperCase();
+  if(kbuf.length>8)kbuf=kbuf.slice(-8);
+  if(kbuf.includes('ANGELIN'))openAdmin();
+});
+
+function openAdmin(){
+  kbuf='';
+  loadA();
+  updateAdminUI();
+  document.getElementById('adm').style.display='block';
+  document.body.style.overflow='hidden';
+  // Live clock
+  const tc=setInterval(()=>{
+    const n=new Date();
+    document.getElementById('atime').textContent=n.toLocaleString('fr-FR');
+    updateAdminUI();
+  },3000);
+  document.getElementById('adm')._tc=tc;
+}
+
+function closeAdmin(){
+  const tc=document.getElementById('adm')._tc;
+  if(tc)clearInterval(tc);
+  document.getElementById('adm').style.display='none';
+  document.body.style.overflow='';
+}
+
+function updateAdminUI(){
+  const d=localStorage.getItem('levelia_analytics');
+  const stats=d?JSON.parse(d):A;
+
+  const v=stats.visitors||0,r=stats.regs||0;
+  document.getElementById('a-visitors').textContent=v;
+  document.getElementById('a-regs').textContent=r;
+  document.getElementById('a-conv').textContent=v>0?Math.round(r/v*100)+'%':'0%';
+  const ts=stats.timeOnSite||0;
+  document.getElementById('a-time').textContent=ts>=60?Math.round(ts/60)+'min':ts+'s';
+  const totalCta=Object.values(stats.ctaClicks||{}).reduce((a,b)=>a+b,0);
+  document.getElementById('a-cta').textContent=totalCta;
+  document.getElementById('a-bounce').textContent=Math.max(0,v-r);
+
+  // Scroll depth bars
+  const skeys=['0','25','50','75'];
+  skeys.forEach((k,i)=>{
+    const val=stats.scrollDepth?.[k]||0;
+    const pct=v>0?Math.round(val/v*100):0;
+    const el=document.getElementById('sc'+i);
+    const bar=document.getElementById('sb'+i);
+    if(el)el.textContent=pct+'%';
+    if(bar)bar.style.width=pct+'%';
+  });
+
+  // Sources
+  const sc=stats.sources||{};
+  const stotal=Object.values(sc).reduce((a,b)=>a+b,0)||1;
+  const srcs=[sc.facebook||0,sc.whatsapp||0,sc.social||0,sc.direct||0];
+  srcs.forEach((val,i)=>{
+    const pct=Math.round(val/stotal*100);
+    const el=document.getElementById('src'+i);
+    const bar=document.getElementById('srb'+i);
+    if(el)el.textContent=val+' ('+pct+'%)';
+    if(bar)bar.style.width=pct+'%';
+  });
+
+  // Devices
+  const dv=stats.devices||{};
+  const dtotal=Object.values(dv).reduce((a,b)=>a+b,0)||1;
+  const dvs=[dv.mobile||0,dv.desktop||0,dv.tablet||0];
+  dvs.forEach((val,i)=>{
+    const pct=Math.round(val/dtotal*100);
+    const el=document.getElementById('dv'+i);
+    const bar=document.getElementById('dvb'+i);
+    if(el)el.textContent=val+' ('+pct+'%)';
+    if(bar)bar.style.width=pct+'%';
+  });
+
+  // CTA clicks
+  const ctaNames={'Je veux changer ma vie →':0,'Voir la présentation':1,'Je m\'inscris maintenant →':2,'nav_rejoindre':3};
+  const cc=stats.ctaClicks||{};
+  const ctotal=Math.max(Object.values(cc).reduce((a,b)=>a+b,0),1);
+  let ci=0;
+  for(const[name,idx] of Object.entries(ctaNames)){
+    let val=0;
+    for(const[k,v] of Object.entries(cc)){if(k.includes(name.substring(0,10)))val+=v}
+    const pct=Math.round(val/ctotal*100);
+    const eli=document.getElementById('ct'+idx);
+    const bari=document.getElementById('ctb'+idx);
+    if(eli)eli.textContent=val+' ('+pct+'%)';
+    if(bari)bari.style.width=pct+'%';
+    ci++;
+  }
+
+  // Registrations table
+  const regs=(stats.registrations||[]);
+  const tbody=document.getElementById('regtbody');
+  if(regs.length===0){
+    tbody.innerHTML='<tr><td colspan="10" class="tempty">Aucune inscription encore.</td></tr>';
+  }else{
+    tbody.innerHTML=regs.slice().reverse().map((r,i)=>`
+      <tr>
+        <td>${regs.length-i}</td>
+        <td><strong>${r.prenom} ${r.nom}</strong></td>
+        <td><a href="https://wa.me/${r.tel.replace(/\D/g,'')}" target="_blank" style="color:var(--green)">${r.tel}</a></td>
+        <td style="font-size:.72rem">${r.email||'—'}</td>
+        <td>${r.ville||'—'}</td>
+        <td style="font-size:.72rem">${r.niveau||'—'}</td>
+        <td>${r.pay||'—'}</td>
+        <td>${r.source||'—'}</td>
+        <td style="font-size:.68rem;color:rgba(237,232,255,.35)">${r.date}</td>
+        <td><span class="tnew">${r.status||'Nouveau'}</span></td>
+      </tr>`).join('');
+  }
+
+  document.getElementById('alastupdated').textContent='Mise à jour: '+new Date().toLocaleString('fr-FR');
+}
+
+function exportCSV(){
+  const d=JSON.parse(localStorage.getItem('levelia_analytics')||'{}');
+  const regs=d.registrations||[];
+  if(!regs.length){alert('Aucune inscription à exporter.');return}
+  const headers=['#','Prénom','Nom','WhatsApp','Email','Ville','Niveau IA','Paiement','Source','Date','Statut'];
+  const rows=regs.map((r,i)=>[i+1,r.prenom,r.nom,r.tel,r.email,r.ville,r.niveau,r.pay,r.source,r.date,r.status||'Nouveau'].map(v=>`"${v||''}"`).join(','));
+  const csv=[headers.join(','),...rows].join('\n');
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`LEVELIA_inscrits_${new Date().toISOString().split('T')[0]}.csv`;
+  a.click();
+}
+
+function exportWhatsApp(){
+  const d=JSON.parse(localStorage.getItem('levelia_analytics')||'{}');
+  const regs=d.registrations||[];
+  if(!regs.length){alert('Aucune inscription à copier.');return}
+  const txt=`✦ LEVEL IA — LISTE INSCRITS (${regs.length})\n\n`+regs.map((r,i)=>`${i+1}. ${r.prenom} ${r.nom} — 📱 ${r.tel} — ${r.ville} — ${r.pay}`).join('\n');
+  navigator.clipboard.writeText(txt).then(()=>alert('✅ Liste copiée ! Tu peux la coller sur WhatsApp.'));
+}
+
+function clearData(){
+  if(confirm('⚠️ Effacer TOUTES les données analytics et inscriptions ? Cette action est irréversible.')){
+    localStorage.removeItem('levelia_analytics');
+    Object.assign(A,{visitors:0,regs:0,ctaClicks:{},scrollDepth:{},timeOnSite:0,sources:{},devices:{},registrations:[]});
+    updateAdminUI();
+    alert('✅ Données effacées.');
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════════════ */
+loadA();
+</script>
+</body>
+</html>
